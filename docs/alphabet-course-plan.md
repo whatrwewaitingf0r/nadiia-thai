@@ -1,0 +1,2 @@
+# Alphabet v5
+Follow the supplied course brief. Replace alphabet-only tests first and record RED. Implement day-sized progression in index.html; retain lesson/topic data and existing voice paths. Practice initial sounds, then learned-letter live syllables, high class, low class; defer tone rules. Add learned-shape recognition and Boox handwriting links. Verify full node suite, review diff, commit and push origin main.

@@ -51,5 +51,5 @@ test('lesson navigation, greeting video, tone legend and refresh version are pre
  assert.match(html,/Уроки Нарис/);assert.match(html,/По темам/);
  assert.match(html,/https:\/\/youtu.be\/hkJBO1de7IY/);assert.match(html,/видео урока Нарис/);
  assert.equal(el('lessonVideo').hidden,false);api.start(1);assert.equal(el('lessonVideo').hidden,true);
- assert.match(html,/Пять тонов/);assert.match(html,/<title>[^<]*v=4/);
+ assert.match(html,/Пять тонов/);assert.match(html,/<title>[^<]*v=5/);
 });

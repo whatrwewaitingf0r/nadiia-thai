@@ -42,6 +42,6 @@ test('permission errors, empty capture and thrown start keep quiz usable',()=>{
 test('listen speaks Thai script, not romanization, in th-TH',()=>{
  const {el,spoken}=load();el('listen').click();assert.equal(spoken.length,1);assert.equal(spoken[0].text,'สวัสดีค่ะ');assert.equal(spoken[0].lang,'th-TH');
 });
-test('voice screen uses new copy and v4',()=>{const {html}=load();assert.match(html,/Сказать/);assert.match(html,/послушать/);assert.match(html,/<title>[^<]*v=4/);});
+test('voice screen uses new copy and v5',()=>{const {html}=load();assert.match(html,/Сказать/);assert.match(html,/послушать/);assert.match(html,/<title>[^<]*v=5/);});
 
 test('switching to alphabet stops recognition and ignores stale results',()=>{const {api,el,instances}=load();api.showQuiz();el('say').click();const old=instances.at(-1),callback=old.onresult;api.switchView('alphabet');assert.ok(old.aborted);callback({results:[[{transcript:'สวัสดีค่ะ'}]]});assert.equal(api.getState().itemIndex,0);assert.equal(el('alphabetPanel').hidden,false);});
