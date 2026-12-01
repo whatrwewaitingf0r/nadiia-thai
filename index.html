@@ -4,20 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf7f4">
-<title>Тайский для Надии — по одной фразе · v=3</title>
+<title>Тайский для Надии — по одной фразе · v=4</title>
 <style>
 :root{--bg:#edf7f4;--ink:#123c38;--green:#336f64;--paper:#ffffff;--lilac:#e8ddf5;--purple:#845ca5;--line:#c7ddd6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 18px;font-weight:650}button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:4px}[hidden]{display:none!important}.wrap{max-width:780px;margin:auto;padding:28px 18px 40px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:750;color:var(--green)}header{padding-bottom:22px}h1{font-size:clamp(32px,7vw,48px);line-height:1.12;letter-spacing:-.045em;margin:10px 0 12px;font-weight:760}header p{max-width:540px;margin:0;color:var(--green)}.menu{display:flex;align-items:center;gap:12px;margin-bottom:22px}.menu label{font-weight:650}select{min-width:0;flex:1;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}.card{border:1px solid var(--line);border-radius:26px;background:var(--paper);padding:24px;box-shadow:0 12px 36px #123c3808;overflow-wrap:anywhere}.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--green)}progress{width:100%;height:6px;accent-color:var(--green);display:block;margin:14px 0 26px}.thai{font-size:clamp(29px,7vw,44px);line-height:1.6;margin:22px 0 10px;font-weight:550}.roman{font-size:clamp(22px,5.5vw,30px);line-height:1.5;letter-spacing:.01em;color:var(--green);margin:0 0 8px}.meaning{font-size:20px;margin:0 0 24px}.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);width:100%}.hint{font-size:14px;color:var(--green)}.notice{border-radius:12px;background:var(--lilac);padding:12px 16px;margin:0 0 16px;font-size:15px}.prompt{font-size:26px;line-height:1.35;letter-spacing:-.02em;margin:15px 0 24px}input{width:100%;min-height:54px;border:1px solid var(--green);border-radius:12px;padding:12px;color:var(--ink);background:var(--paper);font-size:20px}form label{display:block;margin-bottom:8px;font-weight:650}.keyboard{margin:14px 0 20px}.keyboard summary{font-size:14px;color:var(--green);cursor:pointer}.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.keys button{min-width:42px;min-height:44px;padding:5px 10px}.legend{margin-top:24px;padding:20px;border-radius:18px;background:var(--lilac)}.legend h2{font-size:16px;margin:0 0 12px}.tones{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}.tones b{font-size:24px;font-weight:550;display:block}.legend p,footer{font-size:12px;margin:14px 0 0;color:var(--green)}.done h2{font-size:32px;line-height:1.2}footer{padding:4px 2px}.noscript{padding:16px;background:var(--lilac)}@media(min-width:600px){.wrap{padding-top:46px}.card{padding:32px 38px}.thai{margin-top:30px}}
 .listen{font-size:14px;padding:6px 12px;margin-bottom:12px}.fallback-toggle{width:100%;margin-top:10px}#say{font-size:22px;min-height:64px}#latinFallback{margin-top:16px}
 .tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.tabs button[aria-pressed="true"],.lessons button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.lessons{display:grid;gap:8px;margin-bottom:16px}.lessons button{text-align:left}a{color:var(--green)}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 1 150px}.alphabet-glyph{font-size:100px;line-height:1.6;margin:8px 0}.alphabet-listen,.alphabet-choices{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.alphabet-listen button,.alphabet-choices button{flex:1}.alphabet-badge{display:inline-block;background:var(--lilac);padding:4px 12px;border-radius:12px}.alphabet-word{font-size:28px;margin-bottom:4px}.alphabet-example{margin-top:0}.alphabet-subsets{display:flex;gap:8px;margin-bottom:16px}.alphabet-subsets button{flex:1}.alphabet-subsets [aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header><div class="eyebrow">Надия · тайский каждый день</div><h1>По одной фразе.</h1><p>Сначала посмотри. Потом вспомни и скажи вслух. Не получилось — спокойно посмотрим ещё раз.</p></header>
-<nav class="tabs" aria-label="Разделы"><button id="lessonsTab" type="button" aria-pressed="true" aria-controls="lessonMenu">Уроки Нарис</button><button id="topicsTab" type="button" aria-pressed="false" aria-controls="topicMenu">По темам</button></nav>
+<nav class="tabs" aria-label="Разделы"><button id="lessonsTab" type="button" aria-pressed="true" aria-controls="lessonMenu">Уроки Нарис</button><button id="topicsTab" type="button" aria-pressed="false" aria-controls="topicMenu">По темам</button><button id="alphabetTab" type="button" aria-pressed="false" aria-controls="alphabetPanel">Алфавит</button></nav>
 <div id="lessonMenu"><div id="lessonList" class="lessons" aria-label="Выбрать урок"></div><p id="lessonVideo" class="hint"><a href="https://youtu.be/hkJBO1de7IY" target="_blank" rel="noopener noreferrer">видео урока Нарис</a></p></div>
 <div id="topicMenu" class="menu" hidden><label for="setSelect">Набор</label><select id="setSelect" aria-label="Выбрать набор"></select></div>
-<section class="card" aria-label="Карточка для изучения">
+<section id="phraseCard" class="card" aria-label="Карточка для изучения">
 <div class="meta"><span id="setName">Приветствия</span><span id="counter">1 / 32</span></div>
 <progress id="progress" max="32" value="0" aria-label="Пройдено карточек"></progress>
 <p id="notice" class="notice" role="status" hidden></p>
@@ -25,9 +26,22 @@
 <form id="quiz" hidden><div class="eyebrow">Теперь без подсказки</div><h2 id="meaningPrompt" class="prompt"></h2><button id="say" class="primary" type="button"><span aria-hidden="true">🎤</span> Сказать</button><p id="voiceHint" class="hint"></p><button id="typeInstead" class="fallback-toggle" type="button">Ввести латиницей</button><div id="latinFallback" hidden><label for="answer">Как это сказать по-тайски?</label><input id="answer" type="text" lang="en" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="inputHint"><p id="inputHint" class="hint">Напиши латиницей, как на карточке. Регистр, пробелы и дефисы не важны. Знаки тонов сохраняй.</p><details class="keyboard"><summary>Буквы со знаками тонов</summary><div id="keys" class="keys" aria-label="Вставить букву"></div></details><button class="primary" type="submit">Проверить</button></div><button id="lookAgain" type="button" style="width:100%;margin-top:10px">Посмотреть ещё раз</button></form>
 <div id="done" class="done" hidden><div class="eyebrow">Набор пройден</div><h2>Ещё немного тайского в твоём дне.</h2><p>Ты вспомнила все карточки. Повтори этот набор или выбери другой сверху.</p><button id="restart" class="primary" type="button">Повторить набор</button></div>
 </section>
+<section id="alphabetPanel" hidden aria-label="Алфавит и гласные">
+<p class="notice">Буква это не картинка, а звук и класс.<br>Класс потом нужен для тона.</p>
+<p class="hint">Тайское письмо — абугида: согласная несёт гласный по умолчанию, обычно открытый o. Здесь учим название буквы и её класс, не картинку.</p>
+<div class="alphabet-subsets" aria-label="Наборы алфавита"><button id="alphabetConsonants" type="button" aria-pressed="true">Согласные · 44</button><button id="alphabetVowels" type="button" aria-pressed="false">Гласные · 15</button></div>
+<div class="card">
+<div class="meta"><span id="alphabetSetName">Согласные</span><span id="alphabetCounter"></span></div>
+<progress id="alphabetProgress" max="44" value="0" aria-label="Пройдено букв"></progress>
+<p id="alphabetNotice" class="notice" role="status" hidden></p>
+<div id="alphabetStudy"><div class="eyebrow">Посмотри и запомни</div><p id="alphabetGlyph" class="alphabet-glyph" lang="th"></p><p id="alphabetName" class="thai" lang="th"></p><p id="alphabetClass" class="alphabet-badge"></p><p id="alphabetSound" class="roman"></p><p id="alphabetRare" class="hint" hidden>почти не пишут</p><div id="alphabetExample"><p id="alphabetWord" class="alphabet-word" lang="th"></p><p id="alphabetMeaning" class="alphabet-example"></p><p class="hint">Слово из традиционного названия буквы.</p></div><div class="alphabet-listen"><button id="alphabetListenName" type="button">Слушать название буквы</button><button id="alphabetListenWord" type="button">Слушать слово</button></div><button id="alphabetSeen" type="button" class="primary">Я посмотрела</button></div>
+<div id="alphabetQuiz" hidden><div class="eyebrow">Теперь без подсказки</div><h2 id="alphabetPrompt" class="prompt"></h2><p id="alphabetQuizGlyph" class="alphabet-glyph" lang="th"></p><div id="alphabetClasses" class="alphabet-choices"><button type="button" data-alphabet-class="средний">средний</button><button type="button" data-alphabet-class="высокий">высокий</button><button type="button" data-alphabet-class="низкий">низкий</button></div><form id="alphabetSoundForm" hidden><label for="alphabetAnswer">Начальный звук латиницей</label><input id="alphabetAnswer" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" required><p class="hint">Напиши как на карточке: например, ko. Регистр и пробелы не важны.</p><button type="submit" class="primary">Проверить</button></form><button id="alphabetAgain" type="button" style="width:100%;margin-top:10px">Посмотреть ещё раз</button></div>
+<div id="alphabetDone" class="done" hidden><h2>Набор пройден.</h2><p>Все карточки этого набора ты вспомнила.</p><button id="alphabetRestart" type="button" class="primary">Повторить набор</button></div>
+</div><p class="hint">Озвучка — тайским голосом браузера. Если тайский голос не установлен, звучание зависит от устройства. У гласных อ — опора для произношения; длина гласного меняет слово.</p>
+</section>
 <noscript><p class="noscript">Чтобы переключать карточки, включи JavaScript. Первая фраза уже показана выше.</p></noscript>
 <aside class="legend"><h2>Пять тонов · маленькая памятка</h2><div class="tones"><span><b>a</b>средний · без знака</span><span><b>à</b>низкий</span><span><b>â</b>падающий</span><span><b>á</b>высокий</span><span><b>ǎ</b>восходящий</span></div><p>Это только легенда обозначений, не полный курс тонов.</p></aside>
-<footer>По учебным листам thaiwithnariss.com. Написание и транскрипция сохранены из листов. Без аккаунтов и аналитики. Обновлено · v=3. Для занятий без интернета сохрани эту страницу как HTML; голосовые функции зависят от браузера.</footer>
+<footer>По учебным листам thaiwithnariss.com. Написание и транскрипция сохранены из листов. Без аккаунтов и аналитики. Обновлено · v=4. Для занятий без интернета сохрани эту страницу как HTML; голосовые функции зависят от браузера.</footer>
 </main>
 <script>
 const card=(thai,roman,meaning,note='',answer='')=>({thai,roman,meaning,note,answer});
@@ -140,8 +154,8 @@ lessons.forEach((lesson,i)=>$('lesson'+i).setAttribute('aria-pressed',String(vie
 showCard();
 }
 function switchView(next){
-view=next;$('lessonMenu').hidden=view!=='lessons';$('topicMenu').hidden=view!=='topics';
-$('lessonsTab').setAttribute('aria-pressed',String(view==='lessons'));$('topicsTab').setAttribute('aria-pressed',String(view==='topics'));start(0);
+stopVoice();view=next;$('alphabetPanel').hidden=view!=='alphabet';$('phraseCard').hidden=view==='alphabet';$('alphabetTab').setAttribute('aria-pressed',String(view==='alphabet'));$('lessonMenu').hidden=view!=='lessons';$('topicMenu').hidden=view!=='topics';
+$('lessonsTab').setAttribute('aria-pressed',String(view==='lessons'));$('topicsTab').setAttribute('aria-pressed',String(view==='topics'));if(view==='alphabet'){alphabetStart(alphabetState.group);return;}start(0);
 }
 function showQuiz(){if(phase!=='show')return;phase='quiz';$('study').hidden=true;$('quiz').hidden=false;$('meaningPrompt').textContent=currentSets()[setIndex].cards[itemIndex].meaning;$('answer').value='';message('');$('say').hidden=!Recognition;$('typeInstead').hidden=!Recognition;$('latinFallback').hidden=!!Recognition;$('voiceHint').textContent=Recognition?'Скажи фразу вслух. Браузер может использовать онлайн-распознавание.':'В этом браузере нет распознавания речи — введи ответ латиницей.';if(Recognition)$('say').focus();else $('answer').focus();}
 function check(event){event.preventDefault();if(phase!=='quiz')return;const value=$('answer').value;if(!value.trim())return;grade(accepted(currentSets()[setIndex].cards[itemIndex],value));}
@@ -155,6 +169,88 @@ $('setSelect').innerHTML=sets.map((s,i)=>`<option value="${i}">${s.name} · ${s.
 $('setSelect').addEventListener('change',e=>start(e.target.value));$('seen').addEventListener('click',showQuiz);$('quiz').addEventListener('submit',check);$('restart').addEventListener('click',()=>{start(setIndex);$('seen').focus();});$('lookAgain').addEventListener('click',()=>{showCard();$('seen').focus();});
 $('keys').innerHTML=Array.from('àâáǎèêéěìîíǐòôóǒùûúǔ').map(letter=>`<button type="button" data-letter="${letter}" aria-label="Вставить ${letter}">${letter}</button>`).join('');
 document.querySelectorAll('[data-letter]').forEach(button=>button.addEventListener('click',()=>{const input=$('answer');const start=input.selectionStart??input.value.length,end=input.selectionEnd??start;input.setRangeText(button.dataset.letter,start,end,'end');input.focus();}));
+// Alphabet is independent of the existing lesson/topic trainer.
+const alphabetClasses={mid:'средний',high:'высокий',low:'низкий'};
+const consonants=`ก|ก ไก่|mid|ko|ไก่|курица
+ข|ข ไข่|high|kho|ไข่|яйцо
+ฃ|ฃ ขวด|high|kho|ขวด|бутылка
+ค|ค ควาย|low|kho|ควาย|буйвол
+ฅ|ฅ คน|low|kho|คน|человек
+ฆ|ฆ ระฆัง|low|kho|ระฆัง|колокол
+ง|ง งู|low|ngo|งู|змея
+จ|จ จาน|mid|cho|จาน|тарелка
+ฉ|ฉ ฉิ่ง|high|cho|ฉิ่ง|тарелочки
+ช|ช ช้าง|low|cho|ช้าง|слон
+ซ|ซ โซ่|low|so|โซ่|цепь
+ฌ|ฌ เฌอ|low|cho|เฌอ|дерево
+ญ|ญ หญิง|low|yo|หญิง|женщина
+ฎ|ฎ ชฎา|mid|do|ชฎา|корона
+ฏ|ฏ ปฏัก|mid|to|ปฏัก|палка
+ฐ|ฐ ฐาน|high|tho|ฐาน|подставка
+ฑ|ฑ มณโฑ|low|tho|มณโฑ|Монтхо
+ฒ|ฒ ผู้เฒ่า|low|tho|ผู้เฒ่า|старик
+ณ|ณ เณร|low|no|เณร|послушник
+ด|ด เด็ก|mid|do|เด็ก|ребёнок
+ต|ต เต่า|mid|to|เต่า|черепаха
+ถ|ถ ถุง|high|tho|ถุง|мешок
+ท|ท ทหาร|low|tho|ทหาร|солдат
+ธ|ธ ธง|low|tho|ธง|флаг
+น|น หนู|low|no|หนู|мышь
+บ|บ ใบไม้|mid|bo|ใบไม้|лист
+ป|ป ปลา|mid|po|ปลา|рыба
+ผ|ผ ผึ้ง|high|pho|ผึ้ง|пчела
+ฝ|ฝ ฝา|high|fo|ฝา|крышка
+พ|พ พาน|low|pho|พาน|поднос
+ฟ|ฟ ฟัน|low|fo|ฟัน|зуб
+ภ|ภ สำเภา|low|pho|สำเภา|джонка
+ม|ม ม้า|low|mo|ม้า|лошадь
+ย|ย ยักษ์|low|yo|ยักษ์|великан
+ร|ร เรือ|low|ro|เรือ|лодка
+ล|ล ลิง|low|lo|ลิง|обезьяна
+ว|ว แหวน|low|wo|แหวน|кольцо
+ศ|ศ ศาลา|high|so|ศาลา|беседка
+ษ|ษ ฤๅษี|high|so|ฤๅษี|отшельник
+ส|ส เสือ|high|so|เสือ|тигр
+ห|ห หีบ|high|ho|หีบ|сундук
+ฬ|ฬ จุฬา|low|lo|จุฬา|змей
+อ|อ อ่าง|mid|o|อ่าง|таз
+ฮ|ฮ นกฮูก|low|ho|นกฮูก|сова`.split('\n').map(row=>{const [letter,name,cls,sound,word,meaning]=row.split('|');return {letter,name,class:alphabetClasses[cls],sound,word,meaning,rare:letter==='ฃ'||letter==='ฅ'};});
+const vowels=[['อะ','a','короткое'],['อา','aa','долгое'],['อิ','i','короткое'],['อี','ii','долгое'],['อึ','ue','короткое'],['อื','uee','долгое'],['อุ','u','короткое'],['อู','uu','долгое'],['เอ','e','долгое'],['แอ','ae','долгое'],['โอ','o','долгое'],['ออ','oo','долгое'],['เอือ','uea','долгое'],['เอีย','ia','долгое'],['อัว','ua','долгое']].map(([letter,sound,length])=>({letter,name:letter,sound,length}));
+let alphabetState={group:'consonants',index:0,phase:'show'};
+const alphabetCards=()=>alphabetState.group==='consonants'?consonants:vowels;
+function alphabetMessage(text=''){$('alphabetNotice').textContent=text;$('alphabetNotice').hidden=!text;}
+function alphabetStart(group){stopVoice();alphabetState={group,index:0,phase:'show'};$('alphabetConsonants').setAttribute('aria-pressed',String(group==='consonants'));$('alphabetVowels').setAttribute('aria-pressed',String(group==='vowels'));alphabetShow();}
+function alphabetShow(feedback=''){
+ const item=alphabetCards()[alphabetState.index],isConsonant=alphabetState.group==='consonants';alphabetState.phase='show';
+ $('alphabetStudy').hidden=false;$('alphabetQuiz').hidden=true;$('alphabetDone').hidden=true;
+ $('alphabetSetName').textContent=isConsonant?'Согласные':'Гласные';$('alphabetCounter').textContent=`${alphabetState.index+1} / ${alphabetCards().length}`;$('alphabetProgress').max=alphabetCards().length;$('alphabetProgress').value=alphabetState.index;
+ $('alphabetGlyph').textContent=item.letter;$('alphabetName').textContent=item.name;$('alphabetName').hidden=!isConsonant;$('alphabetClass').textContent=isConsonant?`Класс: ${item.class}`:item.length;$('alphabetSound').textContent=(isConsonant?'Начальный звук: ':'Звук: ')+item.sound;
+ $('alphabetRare').hidden=!item.rare;$('alphabetExample').hidden=!isConsonant;$('alphabetWord').textContent=item.word||'';$('alphabetMeaning').textContent=item.meaning||'';$('alphabetListenWord').hidden=!isConsonant;$('alphabetListenName').textContent=isConsonant?'Слушать название буквы':'Слушать с อ';alphabetMessage(feedback);
+}
+function alphabetQuiz(){
+ if(alphabetState.phase!=='show')return;stopVoice();alphabetState.phase='quiz';const classQuestion=alphabetState.group==='consonants'&&alphabetState.index%2===0;
+ $('alphabetStudy').hidden=true;$('alphabetQuiz').hidden=false;$('alphabetClasses').hidden=!classQuestion;$('alphabetSoundForm').hidden=classQuestion;$('alphabetPrompt').textContent=classQuestion?'Какой класс у этой согласной?':alphabetState.group==='consonants'?'Какой начальный звук?':'Какой гласный звук?';$('alphabetQuizGlyph').textContent=alphabetCards()[alphabetState.index].letter;$('alphabetAnswer').value='';alphabetMessage();if(!classQuestion)$('alphabetAnswer').focus();
+}
+function alphabetCheck(value){
+ if(alphabetState.phase!=='quiz'||!value.trim())return;
+ const item=alphabetCards()[alphabetState.index],classQuestion=alphabetState.group==='consonants'&&alphabetState.index%2===0,expected=classQuestion?item.class:item.sound;
+ if(normalize(value)!==normalize(expected)){alphabetShow('Пока не совпало. Посмотри на эту же карточку ещё раз.');$('alphabetSeen').focus();return;}
+ alphabetState.index++;if(alphabetState.index===alphabetCards().length){alphabetState.phase='done';$('alphabetQuiz').hidden=true;$('alphabetDone').hidden=false;$('alphabetProgress').value=alphabetState.index;alphabetMessage('Верно! Набор пройден.');$('alphabetRestart').focus();}else{alphabetShow('Верно! Следующая карточка.');$('alphabetSeen').focus();}
+}
+function alphabetSpeak(kind){
+ const item=alphabetCards()[alphabetState.index];if(!item)return;
+ if(!globalThis.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){alphabetMessage('Этот браузер не поддерживает озвучку.');return;}
+ const utterance=new SpeechSynthesisUtterance(kind==='word'?item.word:item.name);utterance.lang='th-TH';utterance.rate=0.8;
+ const voice=speechSynthesis.getVoices().find(v=>/^th(?:-|$)/i.test(v.lang));if(voice)utterance.voice=voice;
+ utterance.onerror=event=>{if(event.error!=='canceled'&&event.error!=='interrupted')alphabetMessage('Не удалось озвучить. Проверь тайский голос в настройках устройства.');};speechSynthesis.cancel();speechSynthesis.speak(utterance);
+}
+$('alphabetTab').addEventListener('click',()=>switchView('alphabet'));
+$('alphabetConsonants').addEventListener('click',()=>alphabetStart('consonants'));$('alphabetVowels').addEventListener('click',()=>alphabetStart('vowels'));
+$('alphabetSeen').addEventListener('click',alphabetQuiz);$('alphabetAgain').addEventListener('click',()=>{alphabetShow();$('alphabetSeen').focus();});$('alphabetRestart').addEventListener('click',()=>alphabetStart(alphabetState.group));
+$('alphabetSoundForm').addEventListener('submit',event=>{event.preventDefault();alphabetCheck($('alphabetAnswer').value);});
+document.querySelectorAll('[data-alphabet-class]').forEach(button=>button.addEventListener('click',()=>alphabetCheck(button.dataset.alphabetClass)));
+$('alphabetListenName').addEventListener('click',()=>alphabetSpeak('name'));$('alphabetListenWord').addEventListener('click',()=>alphabetSpeak('word'));
+
 start(0);
 </script>
 </body>
