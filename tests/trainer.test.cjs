@@ -6,7 +6,7 @@ function load(){
  const html=fs.readFileSync('index.html','utf8');
  const elements=new Map();
  const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',hidden:false,value:'',style:{},dataset:{},addEventListener(){},focus(){},setAttribute(){},append(){},replaceChildren(){}});return elements.get(id)};
- const context={document:{getElementById:el,querySelectorAll:()=>[],createElement:()=>({})},console};
+ const context={window:{},document:{getElementById:el,querySelectorAll:()=>[],createElement:()=>({}),addEventListener(){}},console};
  vm.createContext(context);vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+'\n globalThis.api={sets,lessons,normalize,accepted,start,switchView,showQuiz,check,getState:()=>({setIndex,itemIndex,phase,view})};',context);
  return {api:context.api,el,html};
 }
@@ -51,5 +51,5 @@ test('lesson navigation, greeting video, tone legend and refresh version are pre
  assert.match(html,/Уроки Нарис/);assert.match(html,/По темам/);
  assert.match(html,/https:\/\/youtu.be\/hkJBO1de7IY/);assert.match(html,/видео урока Нарис/);
  assert.equal(el('lessonVideo').hidden,false);api.start(1);assert.equal(el('lessonVideo').hidden,true);
- assert.match(html,/Пять тонов/);assert.match(html,/<title>[^<]*v=2/);
+ assert.match(html,/Пять тонов/);assert.match(html,/<title>[^<]*v=3/);
 });

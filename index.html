@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#edf7f4">
-<title>Тайский для Надии — по одной фразе · v=2</title>
+<title>Тайский для Надии — по одной фразе · v=3</title>
 <style>
 :root{--bg:#edf7f4;--ink:#123c38;--green:#336f64;--paper:#ffffff;--lilac:#e8ddf5;--purple:#845ca5;--line:#c7ddd6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}button,input,select{font:inherit}button,select{cursor:pointer}button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 18px;font-weight:650}button:hover{border-color:var(--green)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:4px}[hidden]{display:none!important}.wrap{max-width:780px;margin:auto;padding:28px 18px 40px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:750;color:var(--green)}header{padding-bottom:22px}h1{font-size:clamp(32px,7vw,48px);line-height:1.12;letter-spacing:-.045em;margin:10px 0 12px;font-weight:760}header p{max-width:540px;margin:0;color:var(--green)}.menu{display:flex;align-items:center;gap:12px;margin-bottom:22px}.menu label{font-weight:650}select{min-width:0;flex:1;max-width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}.card{border:1px solid var(--line);border-radius:26px;background:var(--paper);padding:24px;box-shadow:0 12px 36px #123c3808;overflow-wrap:anywhere}.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--green)}progress{width:100%;height:6px;accent-color:var(--green);display:block;margin:14px 0 26px}.thai{font-size:clamp(29px,7vw,44px);line-height:1.6;margin:22px 0 10px;font-weight:550}.roman{font-size:clamp(22px,5.5vw,30px);line-height:1.5;letter-spacing:.01em;color:var(--green);margin:0 0 8px}.meaning{font-size:20px;margin:0 0 24px}.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);width:100%}.hint{font-size:14px;color:var(--green)}.notice{border-radius:12px;background:var(--lilac);padding:12px 16px;margin:0 0 16px;font-size:15px}.prompt{font-size:26px;line-height:1.35;letter-spacing:-.02em;margin:15px 0 24px}input{width:100%;min-height:54px;border:1px solid var(--green);border-radius:12px;padding:12px;color:var(--ink);background:var(--paper);font-size:20px}form label{display:block;margin-bottom:8px;font-weight:650}.keyboard{margin:14px 0 20px}.keyboard summary{font-size:14px;color:var(--green);cursor:pointer}.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.keys button{min-width:42px;min-height:44px;padding:5px 10px}.legend{margin-top:24px;padding:20px;border-radius:18px;background:var(--lilac)}.legend h2{font-size:16px;margin:0 0 12px}.tones{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}.tones b{font-size:24px;font-weight:550;display:block}.legend p,footer{font-size:12px;margin:14px 0 0;color:var(--green)}.done h2{font-size:32px;line-height:1.2}footer{padding:4px 2px}.noscript{padding:16px;background:var(--lilac)}@media(min-width:600px){.wrap{padding-top:46px}.card{padding:32px 38px}.thai{margin-top:30px}}
+.listen{font-size:14px;padding:6px 12px;margin-bottom:12px}.fallback-toggle{width:100%;margin-top:10px}#say{font-size:22px;min-height:64px}#latinFallback{margin-top:16px}
 .tabs{display:flex;gap:8px;margin-bottom:18px}.tabs button{flex:1}.tabs button[aria-pressed="true"],.lessons button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}.lessons{display:grid;gap:8px;margin-bottom:16px}.lessons button{text-align:left}a{color:var(--green)}
 </style>
 </head>
 <body>
 <main class="wrap">
-<header><div class="eyebrow">Надия · тайский каждый день</div><h1>По одной фразе.</h1><p>Сначала посмотри. Потом вспомни и напиши. Не получилось — спокойно посмотрим ещё раз.</p></header>
+<header><div class="eyebrow">Надия · тайский каждый день</div><h1>По одной фразе.</h1><p>Сначала посмотри. Потом вспомни и скажи вслух. Не получилось — спокойно посмотрим ещё раз.</p></header>
 <nav class="tabs" aria-label="Разделы"><button id="lessonsTab" type="button" aria-pressed="true" aria-controls="lessonMenu">Уроки Нарис</button><button id="topicsTab" type="button" aria-pressed="false" aria-controls="topicMenu">По темам</button></nav>
 <div id="lessonMenu"><div id="lessonList" class="lessons" aria-label="Выбрать урок"></div><p id="lessonVideo" class="hint"><a href="https://youtu.be/hkJBO1de7IY" target="_blank" rel="noopener noreferrer">видео урока Нарис</a></p></div>
 <div id="topicMenu" class="menu" hidden><label for="setSelect">Набор</label><select id="setSelect" aria-label="Выбрать набор"></select></div>
@@ -20,13 +21,13 @@
 <div class="meta"><span id="setName">Приветствия</span><span id="counter">1 / 32</span></div>
 <progress id="progress" max="32" value="0" aria-label="Пройдено карточек"></progress>
 <p id="notice" class="notice" role="status" hidden></p>
-<div id="study"><div class="eyebrow">Посмотри и запомни</div><p id="thai" class="thai" lang="th">สวัสดีค่ะ/ครับ</p><p id="roman" class="roman" lang="en">sà-wàt-dii khà/kháp</p><p id="meaning" class="meaning">здравствуйте</p><p id="cardNote" class="hint"></p><button id="seen" class="primary" type="button">Я посмотрела</button></div>
-<form id="quiz" hidden><div class="eyebrow">Теперь без подсказки</div><h2 id="meaningPrompt" class="prompt"></h2><label for="answer">Как это сказать по-тайски?</label><input id="answer" type="text" lang="en" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="inputHint"><p id="inputHint" class="hint">Напиши латиницей, как на карточке. Регистр, пробелы и дефисы не важны. Знаки тонов сохраняй.</p><details class="keyboard"><summary>Буквы со знаками тонов</summary><div id="keys" class="keys" aria-label="Вставить букву"></div></details><button class="primary" type="submit">Проверить</button><button id="lookAgain" type="button" style="width:100%;margin-top:10px">Посмотреть ещё раз</button></form>
+<div id="study"><div class="eyebrow">Посмотри и запомни</div><p id="thai" class="thai" lang="th">สวัสดีค่ะ/ครับ</p><button id="listen" class="listen" type="button">послушать</button><p id="roman" class="roman" lang="en">sà-wàt-dii khà/kháp</p><p id="meaning" class="meaning">здравствуйте</p><p id="cardNote" class="hint"></p><button id="seen" class="primary" type="button">Я посмотрела</button></div>
+<form id="quiz" hidden><div class="eyebrow">Теперь без подсказки</div><h2 id="meaningPrompt" class="prompt"></h2><button id="say" class="primary" type="button"><span aria-hidden="true">🎤</span> Сказать</button><p id="voiceHint" class="hint"></p><button id="typeInstead" class="fallback-toggle" type="button">Ввести латиницей</button><div id="latinFallback" hidden><label for="answer">Как это сказать по-тайски?</label><input id="answer" type="text" lang="en" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="inputHint"><p id="inputHint" class="hint">Напиши латиницей, как на карточке. Регистр, пробелы и дефисы не важны. Знаки тонов сохраняй.</p><details class="keyboard"><summary>Буквы со знаками тонов</summary><div id="keys" class="keys" aria-label="Вставить букву"></div></details><button class="primary" type="submit">Проверить</button></div><button id="lookAgain" type="button" style="width:100%;margin-top:10px">Посмотреть ещё раз</button></form>
 <div id="done" class="done" hidden><div class="eyebrow">Набор пройден</div><h2>Ещё немного тайского в твоём дне.</h2><p>Ты вспомнила все карточки. Повтори этот набор или выбери другой сверху.</p><button id="restart" class="primary" type="button">Повторить набор</button></div>
 </section>
 <noscript><p class="noscript">Чтобы переключать карточки, включи JavaScript. Первая фраза уже показана выше.</p></noscript>
 <aside class="legend"><h2>Пять тонов · маленькая памятка</h2><div class="tones"><span><b>a</b>средний · без знака</span><span><b>à</b>низкий</span><span><b>â</b>падающий</span><span><b>á</b>высокий</span><span><b>ǎ</b>восходящий</span></div><p>Это только легенда обозначений, не полный курс тонов.</p></aside>
-<footer>По учебным листам thaiwithnariss.com. Написание и транскрипция сохранены из листов. Без аккаунтов и аналитики. Обновлено · v=2. Для занятий без интернета сохрани эту страницу как HTML.</footer>
+<footer>По учебным листам thaiwithnariss.com. Написание и транскрипция сохранены из листов. Без аккаунтов и аналитики. Обновлено · v=3. Для занятий без интернета сохрани эту страницу как HTML; голосовые функции зависят от браузера.</footer>
 </main>
 <script>
 const card=(thai,roman,meaning,note='',answer='')=>({thai,roman,meaning,note,answer});
@@ -92,15 +93,44 @@ const lessons=[
 {name:'Еда, лист 1',cards:topic('Еда').filter(item=>!orderDishes.includes(item))}
 ];
 const $=id=>document.getElementById(id);
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let activeRecognition=null;
 let setIndex=0,itemIndex=0,phase='show',view='lessons';
 const currentSets=()=>view==='lessons'?lessons:sets;
 function normalize(text){return text.normalize('NFC').toLowerCase().replace(/[\s\-‐‑‒–—−]/gu,'');}
 function accepted(item,value){const expected=item.answer||item.roman;const options=[expected];if(expected.includes('/')){const split=expected.lastIndexOf(' ');const prefix=expected.slice(0,split+1);expected.slice(split+1).split('/').forEach(end=>options.push(prefix+end));}return options.some(option=>normalize(option)===normalize(value));}
+// Slash notation on these cards separates female/male polite endings.
+function thaiOptions(item){const text=item.thai.replace(/…/gu,'').trim();const match=text.match(/^(.*?)(ค่ะ|คะ)\/ครับ$/u);return match?[match[1]+match[2],match[1]+'ครับ']: [text];}
+function acceptedThai(item,value){const compact=text=>text.normalize('NFC').replace(/\s/gu,'');return thaiOptions(item).some(option=>compact(option)===compact(value));}
+function stopVoice(){const old=activeRecognition;activeRecognition=null;if(old)old.abort();$('say').disabled=false;window.speechSynthesis?.cancel();}
+function useLatin(){ $('latinFallback').hidden=false;$('typeInstead').hidden=true;$('answer').focus(); }
+function say(){
+if(phase!=='quiz'||activeRecognition||!Recognition)return;
+window.speechSynthesis?.cancel();
+const item=currentSets()[setIndex].cards[itemIndex];
+let recognition;
+const failed=text=>{if(activeRecognition!==recognition)return;activeRecognition=null;recognition.abort();$('say').disabled=false;message(text);useLatin();};
+try{
+recognition=new Recognition();activeRecognition=recognition;
+recognition.lang='th-TH';recognition.interimResults=false;recognition.continuous=false;
+$('say').disabled=true;message('Слушаю… Скажи фразу по-тайски.');
+recognition.onresult=event=>{if(activeRecognition!==recognition||phase!=='quiz')return;const transcript=event.results[0]?.[0]?.transcript||'';if(!transcript.trim())return;activeRecognition=null;recognition.abort();$('say').disabled=false;grade(acceptedThai(item,transcript));};
+recognition.onerror=()=>failed('Не удалось распознать речь. Проверь доступ к микрофону, попробуй ещё раз или введи латиницей.');
+recognition.onend=()=>failed('Не расслышала. Нажми «Сказать» ещё раз или введи латиницей.');
+recognition.start();
+}catch{if(recognition&&activeRecognition===recognition){activeRecognition=null;try{recognition.abort();}catch{}}$('say').disabled=false;message('Микрофон недоступен. Попробуй ещё раз или введи латиницей.');useLatin();}
+}
+function listen(){
+if(phase!=='show')return;
+if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined'){message('Озвучка недоступна в этом браузере.');return;}
+window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(thaiOptions(currentSets()[setIndex].cards[itemIndex])[0]);utterance.lang='th-TH';
+utterance.onerror=()=>message('Не удалось озвучить фразу. Проверь, установлен ли тайский голос.');window.speechSynthesis.speak(utterance);
+}
 function message(text){$('notice').textContent=text;$('notice').hidden=!text;}
 function showCard(feedback=''){
-phase='show';const set=currentSets()[setIndex],item=set.cards[itemIndex];$('study').hidden=false;$('quiz').hidden=true;$('done').hidden=true;
+stopVoice();phase='show';const set=currentSets()[setIndex],item=set.cards[itemIndex];$('study').hidden=false;$('quiz').hidden=true;$('done').hidden=true;
 $('thai').textContent=item.thai;$('roman').textContent=item.roman;$('meaning').textContent=item.meaning;
-$('cardNote').textContent=item.note||(item.roman.includes('/')?'В ответе можно написать один из вариантов окончания через / — или оба, как на карточке.':'');
+$('cardNote').textContent=Recognition?(item.thai.includes('…')?'Произнеси шаблон без многоточия.':item.thai.includes('/')?'Произнеси один из вариантов окончания.':''):item.note||(item.roman.includes('/')?'В ответе можно написать один из вариантов окончания через / — или оба, как на карточке.':'');
 $('setName').textContent=set.name;$('counter').textContent=`${itemIndex+1} / ${set.cards.length}`;$('progress').max=set.cards.length;$('progress').value=itemIndex;message(feedback);
 }
 function start(index){
@@ -113,8 +143,11 @@ function switchView(next){
 view=next;$('lessonMenu').hidden=view!=='lessons';$('topicMenu').hidden=view!=='topics';
 $('lessonsTab').setAttribute('aria-pressed',String(view==='lessons'));$('topicsTab').setAttribute('aria-pressed',String(view==='topics'));start(0);
 }
-function showQuiz(){if(phase!=='show')return;phase='quiz';$('study').hidden=true;$('quiz').hidden=false;$('meaningPrompt').textContent=currentSets()[setIndex].cards[itemIndex].meaning;$('answer').value='';message('');$('answer').focus();}
-function check(event){event.preventDefault();if(phase!=='quiz')return;const value=$('answer').value;if(!value.trim())return;if(!accepted(currentSets()[setIndex].cards[itemIndex],value)){showCard('Пока не совпало. Посмотри на эту же карточку ещё раз, затем попробуй снова.');$('seen').focus();return;}itemIndex++;if(itemIndex===currentSets()[setIndex].cards.length){phase='done';$('study').hidden=true;$('quiz').hidden=true;$('done').hidden=false;$('progress').value=itemIndex;message('Верно! Все карточки этого набора пройдены.');$('restart').focus();}else{showCard('Верно! Теперь следующая карточка.');$('seen').focus();}}
+function showQuiz(){if(phase!=='show')return;phase='quiz';$('study').hidden=true;$('quiz').hidden=false;$('meaningPrompt').textContent=currentSets()[setIndex].cards[itemIndex].meaning;$('answer').value='';message('');$('say').hidden=!Recognition;$('typeInstead').hidden=!Recognition;$('latinFallback').hidden=!!Recognition;$('voiceHint').textContent=Recognition?'Скажи фразу вслух. Браузер может использовать онлайн-распознавание.':'В этом браузере нет распознавания речи — введи ответ латиницей.';if(Recognition)$('say').focus();else $('answer').focus();}
+function check(event){event.preventDefault();if(phase!=='quiz')return;const value=$('answer').value;if(!value.trim())return;grade(accepted(currentSets()[setIndex].cards[itemIndex],value));}
+function grade(correct){if(phase!=='quiz')return;stopVoice();if(!correct){showCard('Пока не совпало. Посмотри на эту же карточку ещё раз, затем попробуй снова.');$('seen').focus();return;}itemIndex++;if(itemIndex===currentSets()[setIndex].cards.length){phase='done';$('study').hidden=true;$('quiz').hidden=true;$('done').hidden=false;$('progress').value=itemIndex;message('Верно! Все карточки этого набора пройдены.');$('restart').focus();}else{showCard('Верно! Теперь следующая карточка.');$('seen').focus();}}
+$('say').addEventListener('click',say);$('listen').addEventListener('click',listen);$('typeInstead').addEventListener('click',useLatin);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice();});window.addEventListener?.('pagehide',stopVoice);
 $('lessonList').innerHTML=lessons.map((lesson,i)=>`<button id="lesson${i}" type="button" aria-pressed="${i===0}">${i+1}. ${lesson.name} · ${lesson.cards.length} карточек</button>`).join('');
 lessons.forEach((lesson,i)=>$('lesson'+i).addEventListener('click',()=>start(i)));
 $('lessonsTab').addEventListener('click',()=>switchView('lessons'));$('topicsTab').addEventListener('click',()=>switchView('topics'));
