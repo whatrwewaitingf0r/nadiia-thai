@@ -1,22 +1,4 @@
-const {test}=require('node:test');
-const assert=require('node:assert/strict');
-const fs=require('node:fs');
-const vm=require('node:vm');
-function load(){
- const html=fs.readFileSync('index.html','utf8');
- const elements=new Map();
- const el=id=>{if(!elements.has(id))elements.set(id,{textContent:'',innerHTML:'',hidden:false,value:'',style:{},dataset:{},addEventListener(){},focus(){},setAttribute(){},append(){},replaceChildren(){}});return elements.get(id)};
- const context={window:{},document:{getElementById:el,querySelectorAll:()=>[],createElement:()=>({}),addEventListener(){}},console};
- vm.createContext(context);vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1]+'\n globalThis.api={sets,lessons,normalize,accepted,start,switchView,showQuiz,check,getState:()=>({setIndex,itemIndex,phase,view})};',context);
- return {api:context.api,el,html};
-}
-test('all seven sets contain exactly the supplied card counts',()=>{const {api}=load();assert.deepEqual(Array.from(api.sets,s=>s.cards.length),[4,17,10,13,11,19,13]);});
-test('opens with the first shown card, never an empty quiz',()=>{const {api,el}=load();assert.equal(api.getState().phase,'show');assert.equal(api.getState().view,'lessons');assert.equal(el('thai').textContent,'สวัสดีค่ะ/ครับ');assert.equal(el('roman').textContent,'sà-wàt-dii khà/kháp');assert.equal(el('quiz').hidden,true);});
-test('case and hyphens ignored, tones preserved; either polite ending accepted',()=>{const {api}=load();assert.equal(api.normalize(' KHÂAO-PHÀT '),api.normalize('khâao phàt'));assert.notEqual(api.normalize('khaao'),api.normalize('khâao'));assert.ok(api.accepted(api.sets[0].cards[0],'phîi khá'));assert.ok(api.accepted(api.sets[0].cards[0],'PHÎI-KHÁP'));assert.ok(api.accepted(api.sets[0].cards[3],'ao'));});
-test('must view same item before quiz; mistake returns to that card',()=>{const {api,el}=load();api.switchView('topics');api.showQuiz();assert.equal(api.getState().phase,'quiz');assert.equal(el('meaningPrompt').textContent,'позвать старшего официанта');el('answer').value='wrong';api.check({preventDefault(){}});assert.equal(api.getState().phase,'show');assert.equal(api.getState().itemIndex,0);assert.equal(el('quiz').hidden,true);api.showQuiz();el('answer').value='phîi khá';api.check({preventDefault(){}});assert.equal(api.getState().itemIndex,1);assert.equal(api.getState().phase,'show');});
-test('every item can complete; set switch resets to a shown card',()=>{const {api,el}=load();api.switchView('topics');for(let s=0;s<api.sets.length;s++){api.start(s);for(const card of api.sets[s].cards){assert.equal(api.getState().phase,'show');api.showQuiz();el('answer').value=card.answer||card.roman;api.check({preventDefault(){}});}assert.equal(api.getState().phase,'done');}api.start(2);assert.equal(api.getState().itemIndex,0);assert.equal(api.getState().phase,'show');});
-test('no runtime network dependencies',()=>{const {html}=load();assert.doesNotMatch(html, /@import|fetch\s*\(|XMLHttpRequest|srcset\s*=|<script[^>]+src=/i);});
-
+const {test}=require('node:test');const assert=require('node:assert/strict');const load=require('./helpers.cjs');
 // These literal inventories were checked against the four physical worksheets.
 // A topic merge, omitted dish or imported word must fail this regression.
 const worksheetRomans=[
@@ -48,25 +30,13 @@ test('greetings Thai phrase does not add words absent from the sheet',()=>{
  const {api}=load();
  assert.equal(api.lessons[0].cards.find(c=>c.roman==='gin khâao yang khá/kháp').thai,'กินข้าวยังคะ/ครับ');
 });
-test('lessons all use teach-then-quiz including wrong answers and completion',()=>{
- const {api,el}=load();
- for(let i=0;i<api.lessons.length;i++){
-  api.start(i);assert.equal(el('setName').textContent,api.lessons[i].name);
-  api.showQuiz();el('answer').value='wrong';api.check({preventDefault(){}});
-  assert.equal(api.getState().itemIndex,0);assert.equal(api.getState().phase,'show');
-  for(const card of api.lessons[i].cards){
-   assert.equal(el('roman').textContent,card.roman);assert.equal(el('quiz').hidden,true);
-   api.showQuiz();el('answer').value=card.answer||card.roman;api.check({preventDefault(){}});
-  }
-  assert.equal(api.getState().phase,'done');
- }
- api.switchView('topics');assert.equal(el('topicMenu').hidden,false);assert.equal(el('lessonMenu').hidden,true);
- api.switchView('lessons');assert.equal(api.getState().itemIndex,0);assert.equal(el('topicMenu').hidden,true);
+
+test('Thai front; tap flips to roman and Russian; next/previous reset front',()=>{
+ const {api,el}=load();assert.equal(el('thai').textContent,'สวัสดีค่ะ/ครับ');assert.equal(el('cardBack').hidden,true);
+ el('flipCard').click();assert.equal(el('cardFront').hidden,true);assert.equal(el('roman').textContent,'sà-wàt-dii khà/kháp');assert.equal(el('meaning').textContent,'здравствуйте');
+ el('flipCard').click();assert.equal(el('cardBack').hidden,true);el('nextCard').click();assert.equal(api.getState().itemIndex,1);assert.equal(el('cardBack').hidden,true);el('prevCard').click();assert.equal(api.getState().itemIndex,0);
 });
-test('lesson navigation, greeting video, tone legend and refresh version are present',()=>{
- const {api,el,html}=load();
- assert.match(html,/Уроки Нарис/);assert.match(html,/По темам/);
- assert.match(html,/https:\/\/youtu.be\/hkJBO1de7IY/);assert.match(html,/видео урока Нарис/);
- assert.equal(el('lessonVideo').hidden,false);api.start(1);assert.equal(el('lessonVideo').hidden,true);
- assert.match(html,/Пять тонов/);assert.match(html,/<title>[^<]*v=7/);
-});
+test('all lessons and topics navigate with flip cards and wrap',()=>{const {api,el}=load();for(const view of ['lessons','topics']){api.switchView(view);const decks=view==='lessons'?api.lessons:api.sets;for(let i=0;i<decks.length;i++){api.start(i);for(const c of decks[i].cards){assert.equal(el('thai').textContent,c.thai);api.flipCard();assert.equal(el('roman').textContent,c.roman);api.moveCard(1);assert.equal(el('cardBack').hidden,true)}assert.equal(api.getState().itemIndex,0)}}});
+test('no quiz, typing, speech APIs or runtime dependencies; version 8',()=>{const html=require('node:fs').readFileSync('index.html','utf8');assert.doesNotMatch(html,/<input|<form|Проверить|speechSynthesis|SpeechRecognition|SpeechSynthesisUtterance|MediaRecorder|getUserMedia|микрофон|озвуч|послушать/iu);assert.doesNotMatch(html,/@import|fetch\s*\(|XMLHttpRequest|<script[^>]+src=/i);assert.match(html,/<title>[^<]*v=8/);});
+test('three sections remain; cards default; lesson switch resets pairs',()=>{const {api,el}=load();assert.equal(api.getState().mode,'cards');api.setMode('pairs');assert.equal(el('pairsPanel').hidden,false);api.start(1);assert.equal(api.getState().mode,'cards');assert.equal(el('pairsPanel').hidden,true);assert.equal(api.getState().itemIndex,0);assert.match(el('lessonList').innerHTML,/Приветствия/);});
+test('all seven topic inventories remain intact',()=>{const {api}=load();assert.deepEqual(Array.from(api.sets,s=>s.cards.length),[4,17,10,13,11,19,13])});
